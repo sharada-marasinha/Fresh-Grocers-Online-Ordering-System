@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Fresh Grocers{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="jumbotron bg-success text-white p-5 rounded mb-5">
+        <h1 class="display-4">Welcome to Fresh Grocers!</h1>
+        <p class="lead">Get fresh groceries delivered to your doorstep with our fast and reliable service.</p>
+        <hr class="my-4 bg-white">
+        <p>Browse our wide selection of fresh products and place your order today!</p>
+        <a class="btn btn-light btn-lg" href="{% url 'products:product_list' %}" role="button">
+            <i class="bi bi-bag-check"></i> Shop Now
+        </a>
+    </div>
+
+    <!-- Features -->
+    <div class="row mb-5">
+        <div class="col-md-4 text-center">
+            <i class="bi bi-truck display-4 text-success"></i>
+            <h3>Fast Delivery</h3>
+            <p>Quick and reliable delivery to your doorstep</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <i class="bi bi-box-seam display-4 text-success"></i>
+            <h3>Fresh Products</h3>
+            <p>Only the freshest groceries for your family</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <i class="bi bi-star display-4 text-success"></i>
+            <h3>Quality Service</h3>
+            <p>Excellent customer service and support</p>
+        </div>
+    </div>
+
+    <!-- Featured Products -->
+    <h2 class="mb-4">Featured Products</h2>
+    <div class="row">
+        {% for product in featured_products %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="bi bi-image text-white display-4"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text text-muted">{{ product.category.name }}</p>
+                    <p class="card-text"><strong>${{ product.price }}</strong></p>
+                    <a href="{% url 'products:product_detail' product.id %}" class="btn btn-success btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

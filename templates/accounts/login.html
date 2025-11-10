@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login - Fresh Grocers{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Customer Login</h2>
+                    
+                    {% crispy form %}
+                    
+                    <div class="mt-3 text-center">
+                        <p>Don't have an account? <a href="{% url 'accounts:register' %}">Register here</a></p>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="text-center">
+                        <p class="mb-2">Staff Login:</p>
+                        <a href="{% url 'accounts:csr_login' %}" class="btn btn-outline-primary btn-sm me-2">CSR Login</a>
+                        <a href="{% url 'accounts:agent_login' %}" class="btn btn-outline-info btn-sm">Agent Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

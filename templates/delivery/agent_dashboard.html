@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Delivery Agent Dashboard - Fresh Grocers{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Delivery Agent Dashboard</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Total Deliveries</h5>
+                    <h2>{{ total_deliveries }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Pending Deliveries</h5>
+                    <h2 class="text-warning">{{ pending_deliveries }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <form method="post" action="{% url 'delivery:toggle_availability' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn {% if agent_profile.is_available %}btn-danger{% else %}btn-success{% endif %}">
+                    {% if agent_profile.is_available %}
+                        <i class="bi bi-pause-circle"></i> Go Unavailable
+                    {% else %}
+                        <i class="bi bi-play-circle"></i> Go Available
+                    {% endif %}
+                </button>
+                <span class="ms-3">
+                    Status: 
+                    <strong class="{% if agent_profile.is_available %}text-success{% else %}text-danger{% endif %}">
+                        {% if agent_profile.is_available %}Available{% else %}Unavailable{% endif %}
+                    </strong>
+                </span>
+            </form>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">My Assigned Orders</h5>
+        </div>
+        <div class="card-body">
+            {% if assignments %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Address</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Assigned</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assignment in assignments %}
+                        <tr>
+                            <td><strong>#{{ assignment.order.id }}</strong></td>
+                            <td>{{ assignment.order.customer.get_full_name|default:assignment.order.customer.username }}</td>
+                            <td>{{ assignment.order.delivery_address|truncatewords:5 }}</td>
+                            <td>{{ assignment.order.delivery_phone }}</td>
+                            <td><span class="badge bg-info">{{ assignment.get_status_display }}</span></td>
+                            <td>{{ assignment.assigned_at|date:"M d, H:i" }}</td>
+                            <td>
+                                <a href="{% url 'orders:order_detail' assignment.order.id %}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                {% if assignment.status != 'completed' %}
+                                <a href="{% url 'delivery:update_order_status' assignment.id %}" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i> Update
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-center text-muted">No assigned orders at the moment.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

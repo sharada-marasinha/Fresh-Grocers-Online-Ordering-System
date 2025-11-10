@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Fresh Grocers{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Customer Dashboard</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Total Orders</h5>
+                    <h2>{{ total_orders }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Pending Orders</h5>
+                    <h2 class="text-warning">{{ pending_orders }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card">
+                <div class="card-body">
+                    <h5 class="card-title text-muted">Cart Items</h5>
+                    <h2 class="text-success">{{ cart_count }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Recent Orders</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_orders %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in recent_orders %}
+                                <tr>
+                                    <td>#{{ order.id }}</td>
+                                    <td>{{ order.created_at|date:"M d, Y" }}</td>
+                                    <td>${{ order.total_amount }}</td>
+                                    <td>
+                                        <span class="badge status-{{ order.status }}">{{ order.get_status_display }}</span>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'orders:order_detail' order.id %}" class="btn btn-sm btn-outline-primary">View</a>
+                                        {% if order.status == 'completed' and not order.rating %}
+                                        <a href="{% url 'ratings:rate_delivery' order.id %}" class="btn btn-sm btn-warning">Rate</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No orders yet. <a href="{% url 'products:product_list' %}">Start shopping!</a></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'products:product_list' %}" class="btn btn-success">
+                            <i class="bi bi-bag-plus"></i> Browse Products
+                        </a>
+                        <a href="{% url 'orders:cart_detail' %}" class="btn btn-outline-success">
+                            <i class="bi bi-cart"></i> View Cart
+                        </a>
+                        <a href="{% url 'orders:order_list' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-list-check"></i> All Orders
+                        </a>
+                        <a href="{% url 'accounts:profile_update' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-person-circle"></i> Update Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

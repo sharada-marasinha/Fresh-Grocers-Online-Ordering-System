@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Fresh Grocers{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Contact Us</h1>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <h3>Get in Touch</h3>
+            <p>Have questions or concerns? We'd love to hear from you!</p>
+            
+            <div class="mb-3">
+                <h5><i class="bi bi-envelope"></i> Email</h5>
+                <p>info@freshgrocers.com</p>
+            </div>
+            
+            <div class="mb-3">
+                <h5><i class="bi bi-phone"></i> Phone</h5>
+                <p>+1 234 567 8900</p>
+            </div>
+            
+            <div class="mb-3">
+                <h5><i class="bi bi-geo-alt"></i> Address</h5>
+                <p>123 Grocery Street<br>Food City, FC 12345</p>
+            </div>
+            
+            <div class="mb-3">
+                <h5><i class="bi bi-clock"></i> Business Hours</h5>
+                <p>Monday - Friday: 8:00 AM - 8:00 PM<br>
+                   Saturday - Sunday: 9:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <h3>Send us a Message</h3>
+            <form>
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Subject</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-control" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Send Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

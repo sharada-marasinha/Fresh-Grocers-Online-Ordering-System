@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Delivery Status - Fresh Grocers{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Update Delivery Status</h4>
+                </div>
+                <div class="card-body">
+                    <h5>Order #{{ assignment.order.id }}</h5>
+                    <p><strong>Customer:</strong> {{ assignment.order.customer.get_full_name|default:assignment.order.customer.username }}</p>
+                    <p><strong>Address:</strong> {{ assignment.order.delivery_address }}</p>
+                    <p><strong>Phone:</strong> {{ assignment.order.delivery_phone }}</p>
+                    <p><strong>Current Status:</strong> <span class="badge bg-info">{{ assignment.get_status_display }}</span></p>
+                    
+                    <hr>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Update Status To:</label>
+                            <select name="status" class="form-select" required>
+                                <option value="">-- Select Status --</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="out_for_delivery">Out for Delivery</option>
+                                <option value="completed">Completed</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success">Update Status</button>
+                        <a href="{% url 'delivery:agent_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

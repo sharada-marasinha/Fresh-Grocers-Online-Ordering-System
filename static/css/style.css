@@ -1,0 +1,84 @@
+/* Fresh Grocers Custom Styles */
+
+:root {
+    --primary-green: #198754;
+    --dark-green: #146c43;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.jumbotron {
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-success {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.btn-success:hover {
+    background-color: var(--dark-green);
+    border-color: var(--dark-green);
+}
+
+.bg-success {
+    background-color: var(--primary-green) !important;
+}
+
+/* Dashboard Stats */
+.stat-card {
+    border-left: 4px solid var(--primary-green);
+}
+
+/* Order Status Badges */
+.badge.status-pending {
+    background-color: #ffc107;
+}
+
+.badge.status-assigned {
+    background-color: #0dcaf0;
+}
+
+.badge.status-out_for_delivery {
+    background-color: #0d6efd;
+}
+
+.badge.status-completed {
+    background-color: #198754;
+}
+
+.badge.status-cancelled {
+    background-color: #dc3545;
+}
+
+/* Rating Stars */
+.rating-stars {
+    color: #ffc107;
+}
+
+/* Footer */
+footer a {
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+footer a:hover {
+    opacity: 0.8;
+}
